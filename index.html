@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no,viewport-fit=cover"/>
+  <meta name="apple-mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+  <meta name="apple-mobile-web-app-title" content="S.A.H.A.I"/>
+  <meta name="theme-color" content="#000000"/>
+  <link rel="manifest" href="./manifest.json"/>
+  <link rel="apple-touch-icon" href="./icons/icon-192.png"/>
+  <link rel="apple-touch-icon" sizes="192x192" href="./icons/icon-192.png"/>
+  <link rel="apple-touch-icon" sizes="512x512" href="./icons/icon-512.png"/>
+  <title>S.A.H.A.I</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+<div class="safe-top"></div>
+
+<!-- ICON DEFINITIONS (hidden SVG sprite) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/><path d="M9 21v-6h6v6"/></symbol>
+    <symbol id="i-pantry" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 9h16M4 15h16M10 6h4M10 12h4M10 18h4"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="3.5" cy="6" r="1.2"/><circle cx="3.5" cy="12" r="1.2"/><circle cx="3.5" cy="18" r="1.2"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></symbol>
+    <symbol id="i-insights" viewBox="0 0 24 24"><path d="M4 19V5M4 19h16"/><path d="M8 16l3-4 3 2 4-6"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-scan" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 8v8M10 8v8M13 8v8M16 8v8"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></symbol>
+    <symbol id="i-bulk" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 13h8M8 17h5"/></symbol>
+    <symbol id="i-backup" viewBox="0 0 24 24"><path d="M12 3v12M8 11l4 4 4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></symbol>
+    <symbol id="i-store" viewBox="0 0 24 24"><path d="M4 9l1-5h14l1 5"/><path d="M4 9v10a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V9"/><path d="M4 9h16"/><path d="M9 13h6"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2M19 6l-1 14a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1L5 6"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+    <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 3c1 4 5 5 5 9a5 5 0 0 1-10 0c0-2 1-3 2-4 0 1.5 1 2 2 2 0-3-1-5-1-7Z"/></symbol>
+    <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M4 20c0-8 6-14 16-14 0 10-6 16-14 16-1 0-2-1-2-2Z"/><path d="M4 20c4-6 8-8 12-9"/></symbol>
+    <symbol id="i-droplet" viewBox="0 0 24 24"><path d="M12 3s6 6 6 11a6 6 0 0 1-12 0c0-5 6-11 6-11Z"/></symbol>
+    <symbol id="i-meat" viewBox="0 0 24 24"><path d="M15 5a5 5 0 0 1 4 8l-7 7-4-4 7-7a3 3 0 0 0-4-4Z"/></symbol>
+    <symbol id="i-bread" viewBox="0 0 24 24"><path d="M5 11a4 4 0 0 1 0-6h14a4 4 0 0 1 0 6v7a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1Z"/></symbol>
+    <symbol id="i-grain" viewBox="0 0 24 24"><path d="M12 3v18M12 6c-2-2-5-1-5-1s-1 3 1 4 4 0 4 0M12 6c2-2 5-1 5-1s1 3-1 4-4 0-4 0M12 12c-2-2-5-1-5-1s-1 3 1 4 4 0 4 0M12 12c2-2 5-1 5-1s1 3-1 4-4 0-4 0"/></symbol>
+    <symbol id="i-snow" viewBox="0 0 24 24"><path d="M12 2v20M4 7l16 10M20 7 4 17"/></symbol>
+    <symbol id="i-cup" viewBox="0 0 24 24"><path d="M5 8h11v6a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4Z"/><path d="M16 9h2a2 2 0 0 1 0 4h-2"/></symbol>
+    <symbol id="i-snack" viewBox="0 0 24 24"><path d="M6 4h12l-1 16a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1Z"/><path d="M9 9h6M9 13h6"/></symbol>
+    <symbol id="i-home2" viewBox="0 0 24 24"><path d="M4 8h16v12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1Z"/><path d="M9 21v-6h6v6"/></symbol>
+    <symbol id="i-care" viewBox="0 0 24 24"><path d="M9 3h6v5l-1 1v3l1 1v7a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1v-7l1-1V9L9 8Z"/></symbol>
+    <symbol id="i-box" viewBox="0 0 24 24"><path d="M3 8l9-5 9 5v8l-9 5-9-5Z"/><path d="M3 8l9 5 9-5M12 13v8"/></symbol>
+  </defs>
+</svg>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="brand">
+    <div class="brand-mark"><svg class="ic"><use href="#i-store"/></svg></div>
+    <div class="brand-txt">
+      <span class="brand-name">S.A.H.A.I</span>
+      <span class="brand-tag">Stay At Home AI</span>
+    </div>
+  </div>
+  <div class="header-actions">
+    <button class="hbtn" id="openScanBtn" aria-label="Scan barcode"><svg class="ic"><use href="#i-scan"/></svg></button>
+    <button class="hbtn" id="openBulkModal" aria-label="Bulk add"><svg class="ic"><use href="#i-bulk"/></svg></button>
+    <button class="hbtn" id="openBackupModal" aria-label="Backup"><svg class="ic"><use href="#i-backup"/></svg></button>
+    <button class="hbtn hbtn-primary" id="openAddModal" aria-label="Add item"><svg class="ic"><use href="#i-plus"/></svg></button>
+  </div>
+</header>
+
+<!-- NAV -->
+<nav class="nav">
+  <button class="nav-btn active" data-tab="home"><svg class="ic"><use href="#i-home"/></svg><span>Home</span></button>
+  <button class="nav-btn" data-tab="pantry"><svg class="ic"><use href="#i-pantry"/></svg><span>Pantry</span></button>
+  <button class="nav-btn" data-tab="list"><svg class="ic"><use href="#i-list"/></svg><span>List</span><i class="dot" id="listDot"></i></button>
+  <button class="nav-btn" data-tab="eatsoon"><svg class="ic"><use href="#i-clock"/></svg><span>Eat Soon</span><i class="dot dot-warn" id="eatDot"></i></button>
+  <button class="nav-btn" data-tab="insights"><svg class="ic"><use href="#i-insights"/></svg><span>Insights</span></button>
+</nav>
+
+<main class="main">
+
+  <!-- HOME -->
+  <section class="tab active" id="tab-home">
+    <div class="sv">
+      <div class="greeting">
+        <p class="greet-sub">Good <span id="timeOfDay">morning</span></p>
+        <h1 class="greet-title">Your Kitchen</h1>
+      </div>
+
+      <!-- Macro ring + stats -->
+      <div class="glass macro-hero">
+        <div class="macro-ring-wrap">
+          <svg class="macro-ring" viewBox="0 0 120 120">
+            <defs>
+              <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#c9a96a"/>
+                <stop offset="100%" stop-color="#e8d4a8"/>
+              </linearGradient>
+            </defs>
+            <circle class="ring-bg" cx="60" cy="60" r="52"/>
+            <circle class="ring-fill" id="proteinRing" cx="60" cy="60" r="52"/>
+          </svg>
+          <div class="macro-ring-center">
+            <span class="macro-ring-num" id="proteinAvail">0g</span>
+            <span class="macro-ring-lbl">protein in pantry</span>
+          </div>
+        </div>
+        <div class="macro-goal-row">
+          <div class="macro-goal-item">
+            <span class="mg-num" id="proteinGoalDisp">0g</span>
+            <span class="mg-lbl">Daily Goal</span>
+          </div>
+          <div class="macro-goal-item">
+            <span class="mg-num" id="calorieAvail">0</span>
+            <span class="mg-lbl">Calories Avail</span>
+          </div>
+          <button class="macro-edit-btn" id="editMacroGoals">Set Goals</button>
+        </div>
+      </div>
+
+      <!-- Stat tiles -->
+      <div class="stat-row">
+        <button class="glass stat" data-panel="instock">
+          <span class="stat-num" id="inStockCount">0</span>
+          <span class="stat-lbl">In Stock</span>
+        </button>
+        <button class="glass stat" data-panel="need">
+          <span class="stat-num accent-red" id="needCount">0</span>
+          <span class="stat-lbl">Need</span>
+        </button>
+        <button class="glass stat" data-panel="expiring">
+          <span class="stat-num accent-amber" id="expiringSoonCount">0</span>
+          <span class="stat-lbl">Expiring</span>
+        </button>
+        <button class="glass stat" data-panel="trip">
+          <span class="stat-num accent-green" id="tripTotal">$0</span>
+          <span class="stat-lbl">Next Trip</span>
+        </button>
+      </div>
+
+      <div class="stat-panel glass" id="statPanel" style="display:none">
+        <div class="panel-head">
+          <span class="panel-title" id="panelTitle"></span>
+          <button class="panel-x" id="panelClose"><svg class="ic"><use href="#i-close"/></svg></button>
+        </div>
+        <div class="panel-body" id="panelBody"></div>
+      </div>
+
+      <button class="glass store-cta" id="storeModeBtn">
+        <div class="store-cta-ic"><svg class="ic"><use href="#i-store"/></svg></div>
+        <div class="store-cta-txt">
+          <strong>Store Mode</strong>
+          <small>Quick check-off while you shop</small>
+        </div>
+        <svg class="ic store-cta-arrow"><use href="#i-chevron"/></svg>
+      </button>
+
+      <div class="glass section">
+        <div class="section-head"><h2>Smart Suggestions</h2></div>
+        <div id="aiSuggestions"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PANTRY -->
+  <section class="tab" id="tab-pantry">
+    <div class="sv">
+      <div class="searchbar glass">
+        <svg class="ic"><use href="#i-search"/></svg>
+        <input id="pantrySearch" type="text" placeholder="Search pantry"/>
+        <button class="scan-inline" id="scanInlineBtn"><svg class="ic"><use href="#i-scan"/></svg></button>
+      </div>
+      <div class="bulk-actions">
+        <button class="mini-btn" id="selectAllBtn">All In Stock</button>
+        <button class="mini-btn" id="deselectAllBtn">All Needed</button>
+      </div>
+      <div class="chips" id="categoryFilter"></div>
+
+      <!-- IN STOCK section -->
+      <div class="pantry-section">
+        <div class="pantry-divider">
+          <span class="pd-label in">In Stock</span>
+          <span class="pd-count" id="inStockSectionCount">0</span>
+        </div>
+        <div class="item-list" id="inStockList"></div>
+        <div class="pantry-empty" id="inStockEmpty" style="display:none">Nothing in stock yet</div>
+      </div>
+
+      <!-- NEED section -->
+      <div class="pantry-section">
+        <div class="pantry-divider">
+          <span class="pd-label need">Need to Buy</span>
+          <span class="pd-count" id="needSectionCount">0</span>
+        </div>
+        <div class="item-list" id="needList"></div>
+        <div class="pantry-empty" id="needEmpty" style="display:none">Nothing on your list</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LIST -->
+  <section class="tab" id="tab-list">
+    <div class="sv">
+      <div class="glass total-card">
+        <div>
+          <span class="total-lbl">Estimated Total</span>
+          <span class="total-val" id="shoppingTotal">$0.00</span>
+        </div>
+        <button class="mini-btn danger" id="clearCheckedBtn">Clear Bought</button>
+      </div>
+      <div class="item-list" id="shoppingList"></div>
+      <div class="empty" id="shoppingEmpty" style="display:none">
+        <div class="empty-ic"><svg class="ic"><use href="#i-check"/></svg></div>
+        <p>All stocked up</p>
+        <small>Toggle items in Pantry to add them here</small>
+      </div>
+    </div>
+  </section>
+
+  <!-- EAT SOON -->
+  <section class="tab" id="tab-eatsoon">
+    <div class="sv">
+      <div class="page-banner amber">
+        <svg class="ic"><use href="#i-clock"/></svg>
+        <div><h2>Eat Soon</h2><p>Use these before they expire</p></div>
+      </div>
+      <div class="item-list" id="eatSoonList"></div>
+      <div class="empty" id="eatSoonEmpty" style="display:none">
+        <div class="empty-ic"><svg class="ic"><use href="#i-check"/></svg></div>
+        <p>Nothing expiring soon</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- INSIGHTS -->
+  <section class="tab" id="tab-insights">
+    <div class="sv">
+      <div class="page-banner green">
+        <svg class="ic"><use href="#i-insights"/></svg>
+        <div><h2>Insights</h2><p>Budget, macros & restock predictions</p></div>
+      </div>
+
+      <!-- Budget -->
+      <div class="glass section">
+        <div class="section-head">
+          <h2>Weekly Budget</h2>
+          <button class="text-btn" id="editBudgetBtn">Edit</button>
+        </div>
+        <div class="budget-bar-wrap">
+          <div class="budget-bar"><div class="budget-fill" id="budgetFill"></div></div>
+          <div class="budget-labels">
+            <span id="budgetSpent">$0 spent</span>
+            <span id="budgetGoal">of $0</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Spending by category -->
+      <div class="glass section">
+        <div class="section-head"><h2>Spending by Category</h2></div>
+        <div id="categorySpend"></div>
+      </div>
+
+      <!-- Macro trends -->
+      <div class="glass section">
+        <div class="section-head"><h2>Macro Snapshot</h2></div>
+        <div class="macro-grid" id="macroGrid"></div>
+      </div>
+
+      <!-- Restock predictions -->
+      <div class="glass section">
+        <div class="section-head"><h2>Restock Predictions</h2></div>
+        <div id="restockList"></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- STORE MODE OVERLAY -->
+<div class="overlay" id="storeModeOverlay" style="display:none">
+  <div class="overlay-head">
+    <div><h2>Store Mode</h2><p>Tap as you grab</p></div>
+    <div class="overlay-head-right">
+      <span class="cart-total">Cart <strong id="storeModeTotal">$0.00</strong></span>
+      <button class="pill-btn" id="closeStoreMode">Done</button>
+    </div>
+  </div>
+  <div class="overlay-body" id="storeModeList"></div>
+</div>
+
+<!-- BARCODE SCANNER OVERLAY -->
+<div class="overlay scan-overlay" id="scanOverlay" style="display:none">
+  <div class="scan-head">
+    <button class="pill-btn ghost" id="closeScan">Cancel</button>
+    <h2>Scan Barcode</h2>
+    <div style="width:64px"></div>
+  </div>
+  <div class="scan-viewport">
+    <video id="scanVideo" playsinline></video>
+    <div class="scan-frame"><div class="scan-line"></div></div>
+  </div>
+  <div class="scan-status" id="scanStatus">Point your camera at a barcode</div>
+  <div class="scan-manual">
+    <input type="text" id="manualBarcode" placeholder="Or type a barcode number"/>
+    <button class="pill-btn" id="manualBarcodeBtn">Look Up</button>
+  </div>
+</div>
+
+<!-- ADD/EDIT MODAL -->
+<div class="backdrop" id="modalBackdrop" style="display:none">
+  <div class="sheet">
+    <div class="sheet-handle"></div>
+    <h3 class="sheet-title" id="modalTitle">Add Item</h3>
+
+    <div class="field"><label>Item Name</label><input type="text" id="itemName" placeholder="e.g. Chicken Breast" autocomplete="off"/></div>
+
+    <div class="ai-bar" id="aiPriceBar" style="display:none">
+      <div class="ai-status"><span class="spin" id="aiSpinner"></span><span id="aiPriceMsg">Looking up…</span></div>
+      <div id="aiPriceResults"></div>
+    </div>
+
+    <div class="field-row">
+      <div class="field"><label>Category</label>
+        <select id="itemCategory">
+          <option>Dairy</option><option>Produce</option><option>Meat</option><option>Bakery</option>
+          <option>Grains</option><option>Frozen</option><option>Beverages</option><option>Snacks</option>
+          <option>Household</option><option>Personal Care</option><option>Other</option>
+        </select>
+      </div>
+      <div class="field"><label>Quantity</label><input type="number" id="itemQty" value="1" min="1"/></div>
+    </div>
+    <div class="field-row">
+      <div class="field"><label>Shelf Life (days)</label><input type="number" id="itemShelfLife" placeholder="7" min="1"/></div>
+      <div class="field"><label>Price ($)</label><input type="number" id="itemPrice" placeholder="0.00" step="0.01" min="0"/></div>
+    </div>
+    <div class="field"><label>Preferred Store</label>
+      <select id="itemStore"><option value="">None</option><option>Aldi</option><option>Walmart</option><option>Target</option><option>Publix</option><option>Trader Joe's</option><option>Costco</option></select>
+    </div>
+
+    <!-- Nutrition section -->
+    <div class="nutri-section">
+      <div class="nutri-head">
+        <span>Nutrition <small>per serving</small></span>
+        <span class="nutri-ai-tag" id="nutriAiTag" style="display:none">AI filled</span>
+      </div>
+      <div class="field"><label>Serving Size</label><input type="text" id="itemServing" placeholder="e.g. 8 oz"/></div>
+      <div class="field-row">
+        <div class="field"><label>Protein (g)</label><input type="number" id="itemProtein" placeholder="0" min="0"/></div>
+        <div class="field"><label>Carbs (g)</label><input type="number" id="itemCarbs" placeholder="0" min="0"/></div>
+      </div>
+      <div class="field-row">
+        <div class="field"><label>Fat (g)</label><input type="number" id="itemFat" placeholder="0" min="0"/></div>
+        <div class="field"><label>Calories</label><input type="number" id="itemCalories" placeholder="0" min="0"/></div>
+      </div>
+    </div>
+
+    <div class="toggle-field">
+      <span>In Stock at Home</span>
+      <label class="switch"><input type="checkbox" id="itemInStock" checked/><span class="switch-track"><span class="switch-thumb"></span></span></label>
+    </div>
+    <div class="sheet-actions">
+      <button class="btn-ghost" id="cancelModal">Cancel</button>
+      <button class="btn-primary" id="saveItem">Save</button>
+    </div>
+    <input type="hidden" id="editItemId"/>
+  </div>
+</div>
+
+<!-- MACRO GOALS MODAL -->
+<div class="backdrop" id="macroBackdrop" style="display:none">
+  <div class="sheet">
+    <div class="sheet-handle"></div>
+    <h3 class="sheet-title">Daily Macro Goals</h3>
+    <p class="hint">Set your daily targets. The pantry ring tracks protein available vs your goal.</p>
+    <div class="field-row">
+      <div class="field"><label>Protein (g)</label><input type="number" id="goalProtein" placeholder="150" min="0"/></div>
+      <div class="field"><label>Calories</label><input type="number" id="goalCalories" placeholder="2000" min="0"/></div>
+    </div>
+    <div class="field-row">
+      <div class="field"><label>Carbs (g)</label><input type="number" id="goalCarbs" placeholder="200" min="0"/></div>
+      <div class="field"><label>Fat (g)</label><input type="number" id="goalFat" placeholder="65" min="0"/></div>
+    </div>
+    <div class="sheet-actions">
+      <button class="btn-ghost" id="cancelMacro">Cancel</button>
+      <button class="btn-primary" id="saveMacro">Save Goals</button>
+    </div>
+  </div>
+</div>
+
+<!-- BUDGET MODAL -->
+<div class="backdrop" id="budgetBackdrop" style="display:none">
+  <div class="sheet">
+    <div class="sheet-handle"></div>
+    <h3 class="sheet-title">Weekly Budget</h3>
+    <p class="hint">Set a weekly grocery spending goal to track against.</p>
+    <div class="field"><label>Weekly Budget ($)</label><input type="number" id="budgetInput" placeholder="150" min="0"/></div>
+    <div class="sheet-actions">
+      <button class="btn-ghost" id="cancelBudget">Cancel</button>
+      <button class="btn-primary" id="saveBudget">Save</button>
+    </div>
+  </div>
+</div>
+
+<!-- BULK MODAL -->
+<div class="backdrop" id="bulkBackdrop" style="display:none">
+  <div class="sheet">
+    <div class="sheet-handle"></div>
+    <h3 class="sheet-title">Bulk Add</h3>
+    <div id="bulkStep1">
+      <p class="hint">Paste your list in any format. AI sorts names, quantities, and categories.</p>
+      <div class="field"><label>Your List</label><textarea id="bulkPasteInput" rows="8" placeholder="Milk&#10;2 dozen eggs&#10;chicken breast&#10;bananas, bread, rice"></textarea></div>
+      <div class="sheet-actions">
+        <button class="btn-ghost" id="cancelBulkModal">Cancel</button>
+        <button class="btn-primary" id="parseBulkBtn">Parse with AI</button>
+      </div>
+    </div>
+    <div id="bulkLoading" style="display:none;text-align:center;padding:40px 0">
+      <span class="spin big"></span>
+      <p style="margin-top:16px;color:var(--c2)">AI is reading your list…</p>
+    </div>
+    <div id="bulkStep2" style="display:none">
+      <p class="hint">Review before saving. Toggle each item's stock status.</p>
+      <div id="bulkParsedList" class="bulk-list"></div>
+      <div class="sheet-actions">
+        <button class="btn-ghost" id="bulkBackBtn">Back</button>
+        <button class="btn-primary" id="bulkSaveAllBtn">Save All</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- BACKUP MODAL -->
+<div class="backdrop" id="backupBackdrop" style="display:none">
+  <div class="sheet">
+    <div class="sheet-handle"></div>
+    <h3 class="sheet-title">Backup & Restore</h3>
+    <div class="bgroup">
+      <h4>Export</h4>
+      <p class="hint">Save a copy of everything.</p>
+      <div class="btn-row">
+        <button class="btn-outline" id="exportJsonBtn">Download JSON</button>
+        <button class="btn-outline" id="exportTextBtn">Copy as Text</button>
+      </div>
+      <p class="ok-msg" id="copyConfirm" style="display:none">Copied to clipboard</p>
+    </div>
+    <div class="divider"></div>
+    <div class="bgroup">
+      <h4>Restore</h4>
+      <p class="hint">Upload a JSON backup. Merges with current data.</p>
+      <label class="file-lbl"><input type="file" id="importFileInput" accept=".json" style="display:none"/>Choose Backup File</label>
+      <p class="import-status" id="importStatus" style="display:none"></p>
+    </div>
+    <div class="divider"></div>
+    <div class="bgroup">
+      <h4 class="danger-title">Clear All Data</h4>
+      <p class="hint">Delete everything and start fresh. Cannot be undone.</p>
+      <button class="btn-danger" id="clearAllDataBtn">Clear Everything</button>
+    </div>
+    <div class="sheet-actions" style="margin-top:18px">
+      <button class="btn-primary" id="closeBackupModal" style="flex:1">Done</button>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
